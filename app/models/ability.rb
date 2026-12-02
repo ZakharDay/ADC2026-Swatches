@@ -8,6 +8,20 @@ class Ability
 
     return unless user.present?
     can :manage, [Project, Swatch, Fill, Color], user: user
+
+    # can :manage, [Project, Swatch], accessee: user
+
+    # https://github.com/coorasse/cancancan/blob/develop/docs/define_abilities_with_blocks.md
+
+    can :manage, Project do |project|
+      ids = project.accessees.collect { |a| a.accessee_id }
+      puts "======"
+      puts project.accessees.to_json
+      puts ids
+      puts "======"
+      ids.include?(user.id)
+    end
+
     can :update, Invite, inviter: user
     
     return unless user.present? && user.admin?

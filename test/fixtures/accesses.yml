@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  accessable_type: MyString
+  accessable_id: 1
+  accessor_id: 1
+  accessee_id: 1
+
+two:
+  accessable_type: MyString
+  accessable_id: 1
+  accessor_id: 1
+  accessee_id: 1

@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_090922) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_111432) do
+  create_table "accesses", force: :cascade do |t|
+    t.string "accessable_type"
+    t.integer "accessable_id"
+    t.integer "accessor_id"
+    t.integer "accessee_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "colors", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "rgb_hash"

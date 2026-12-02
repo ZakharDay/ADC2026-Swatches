@@ -10,6 +10,7 @@ def seed
   create_swatches(2..8)
   create_fills(2..8)
   add_colors_to_fills
+  add_accesses
 end
 
 def reset_db
@@ -160,6 +161,23 @@ def create_gradient_color(fill)
     puts "Color #{color.rgb_hash} just added to fill with id #{fill.id}"
 
     i += 1
+  end
+end
+
+def add_accesses
+  projects = Project.all.shuffle
+  swatches = Swatch.all.shuffle
+  
+  projects.each_with_index do |project, index|
+    if index < 10
+      project.accesses.create!(accessor: project.user, accessee: User.all.sample)
+    end
+  end
+
+  swatches.each_with_index do |swatch, index|
+    if index < 10
+      swatch.accesses.create!(accessor: swatch.user, accessee: User.all.sample)
+    end
   end
 end
 
