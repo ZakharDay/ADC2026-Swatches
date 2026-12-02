@@ -6,7 +6,7 @@ def seed
   create_admin
   create_users
   create_colors(100)
-  create_projects(10)
+  create_projects(100)
   create_swatches(2..8)
   create_fills(2..8)
   add_colors_to_fills

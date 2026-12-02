@@ -1,0 +1,20 @@
+<section>
+  <h1><%= @profile.username %></h1>
+  <p><%= @profile.about %></p>
+  
+  <% if @profile.user.invite %>
+    <h2>Кто нас пригласил</h2>
+    <p><%= @profile.user.invite.inviter.email %></p>
+  <% end %>
+
+  <% if @profile.user.invites.left.any? %>
+    <h2>Invites</h2>
+    <p>You have <%= @profile.user.invites.left.count %> invites left</p>
+    <%= render partial: "invites/form", locals: { invite: @profile.user.invites.left.first } %>
+  <% end %>
+
+  <br>
+  <%= link_to "Edit profile", edit_profile_path %>
+  <br>
+  <%= link_to "Edit account", edit_user_registration_path %>
+</section>

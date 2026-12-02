@@ -24,13 +24,11 @@
   </head>
 
   <body>
-    <% if current_user && current_user.admin? %>
-      <%= render "admin_menubar" %>
-    <% else %>
-      <%= render "menubar" %>
-    <% end %>
-
+    <%= render "menubar" %>
     <p style="color: red"><%= alert %></p>
+    
     <%= yield %>
+
+    <%= render "footer" %>
   </body>
 </html>

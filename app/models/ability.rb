@@ -4,11 +4,14 @@ class Ability
   include CanCan::Ability
 
   def initialize(user)
+    can [:use, :create_user], Invite
+
     return unless user.present?
     can :manage, [Project, Swatch, Fill, Color], user: user
+    can :update, Invite, inviter: user
     
     return unless user.present? && user.admin?
-    can :manage, [Project, Swatch, Fill, Color]
+    can :manage, [Project, Swatch, Fill, Color, Subscription, Invite]
 
     # Define abilities for the user here. For example:
     #

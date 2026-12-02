@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_092520) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_090922) do
   create_table "colors", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "rgb_hash"
@@ -38,6 +38,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_092520) do
     t.datetime "updated_at", null: false
     t.index ["swatch_id"], name: "index_fills_on_swatch_id"
     t.index ["user_id"], name: "index_fills_on_user_id"
+  end
+
+  create_table "invites", force: :cascade do |t|
+    t.integer "inviter_id"
+    t.integer "invitee_id"
+    t.string "email"
+    t.text "token"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "profiles", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "username"
+    t.text "about"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_profiles_on_user_id"
   end
 
   create_table "projects", force: :cascade do |t|
@@ -84,6 +102,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_092520) do
   add_foreign_key "fill_colors", "fills"
   add_foreign_key "fills", "swatches"
   add_foreign_key "fills", "users"
+  add_foreign_key "profiles", "users"
   add_foreign_key "projects", "users"
   add_foreign_key "swatches", "projects"
   add_foreign_key "swatches", "users"
